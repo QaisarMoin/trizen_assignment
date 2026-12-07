@@ -1,0 +1,55 @@
+{
+  "info": {
+    "_postman_id": "gather-provider-onboarding-api",
+    "name": "Gather Provider Onboarding API",
+    "description": "REST requests for provider signup, onboarding, and administrator review. Sign in and copy the returned token into providerToken or adminToken.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "providerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "adminEmail", "value": "admin@example.com" },
+    { "key": "adminPassword", "value": "" },
+    { "key": "providerId", "value": "" },
+    { "key": "documentId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Register provider", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"ChangeMe123!\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+        { "name": "Provider login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"ChangeMe123!\"\n}" }, "url": "{{baseUrl}}/auth/login" } },
+        { "name": "Admin login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}" }, "url": "{{baseUrl}}/auth/login" } },
+        { "name": "Current user", "request": { "method": "GET", "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }] }, "url": "{{baseUrl}}/auth/me" } }
+      ]
+    },
+    {
+      "name": "Provider",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{providerToken}}", "type": "string" }] },
+      "item": [
+        { "name": "Get profile", "request": { "method": "GET", "url": "{{baseUrl}}/provider/profile" } },
+        { "name": "Update profile", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+1 555 010 1010\",\n  \"bio\": \"Experienced home service professional.\",\n  \"serviceCategories\": [\"Home cleaning\"],\n  \"skills\": [\"Deep cleaning\", \"Organization\"],\n  \"experience\": 5,\n  \"location\": \"Austin, TX\"\n}" }, "url": "{{baseUrl}}/provider/profile" } },
+        { "name": "Upload profile photo", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "photo", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/provider/photo" } },
+        { "name": "Upload documents", "request": { "method": "POST", "body": { "mode": "formdata", "formdata": [{ "key": "files", "type": "file", "src": "" }, { "key": "labels", "value": "Business license", "type": "text" }] }, "url": "{{baseUrl}}/provider/documents" } },
+        { "name": "Submit application", "request": { "method": "POST", "url": "{{baseUrl}}/provider/submit" } },
+        { "name": "Download own document", "request": { "method": "GET", "url": "{{baseUrl}}/provider/documents/{{documentId}}/file" } },
+        { "name": "Remove own document", "request": { "method": "DELETE", "url": "{{baseUrl}}/provider/documents/{{documentId}}" } }
+      ]
+    },
+    {
+      "name": "Admin",
+      "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{adminToken}}", "type": "string" }] },
+      "item": [
+        { "name": "Dashboard stats", "request": { "method": "GET", "url": "{{baseUrl}}/admin/stats" } },
+        { "name": "List pending providers", "request": { "method": "GET", "url": "{{baseUrl}}/admin/providers?status=pending&page=1&limit=10" } },
+        { "name": "Search all providers", "request": { "method": "GET", "url": "{{baseUrl}}/admin/providers?search=alex&page=1&limit=10" } },
+        { "name": "Provider details", "request": { "method": "GET", "url": "{{baseUrl}}/admin/providers/{{providerId}}" } },
+        { "name": "Approve provider", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"decision\": \"approved\"\n}" }, "url": "{{baseUrl}}/admin/providers/{{providerId}}/review" } },
+        { "name": "Reject with remarks", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"decision\": \"rejected\",\n  \"remark\": \"Please add a current business license.\"\n}" }, "url": "{{baseUrl}}/admin/providers/{{providerId}}/review" } },
+        { "name": "Download provider document", "request": { "method": "GET", "url": "{{baseUrl}}/admin/providers/{{providerId}}/documents/{{documentId}}/file" } }
+      ]
+    }
+  ]
+}
