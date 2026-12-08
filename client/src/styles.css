@@ -298,6 +298,8 @@ textarea.field { min-height: 92px; resize: vertical; line-height: 1.55; }
 .filter-tab span { padding: 3px 5px; border-radius: 8px; color: #839087; background: #f1f3f0; font-size: 8px; }
 .filter-tab.active span { color: #3e744d; background: #eaf3e9; }
 .filter-tools { display: flex; align-items: center; gap: 7px; }
+.category-select { height: 31px; padding: 0 8px; border: 1px solid #e7ebe6; border-radius: 6px; outline: 0; color: #3d493f; background: #fff; font-size: 9px; font-weight: 600; cursor: pointer; }
+.category-select:focus { border-color: #90b197; box-shadow: 0 0 0 2px #e4f0e4; }
 .search-field { display: flex; width: 194px; height: 31px; align-items: center; gap: 7px; padding: 0 8px; border: 1px solid #e7ebe6; border-radius: 6px; color: #9aa49c; background: #fff; }
 .search-field:focus-within { border-color: #90b197; box-shadow: 0 0 0 2px #e4f0e4; }
 .search-field input { width: 100%; min-width: 0; border: 0; outline: 0; color: #3d493f; background: transparent; font-size: 9px; }
