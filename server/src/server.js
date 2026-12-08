@@ -15,7 +15,7 @@ const host = process.env.HOST || '0.0.0.0';
 if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET must be set in server/.env.');
 
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',').map((origin) => origin.trim()).filter(Boolean) || ['http://localhost:5173', 'http://localhost:5174'] }));
+app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',').map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean) || ['http://localhost:5173', 'http://localhost:5174'] }));
 app.use(express.json({ limit: '1mb' }));
 app.use('/api/auth', rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: 'draft-7', legacyHeaders: false }));
 
