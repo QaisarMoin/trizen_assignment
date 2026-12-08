@@ -2,6 +2,15 @@
 
 A JavaScript-only MERN application for provider onboarding and admin application review. It includes a React provider portal, an Express REST API, MongoDB persistence, JWT authentication, role-based routes, profile and document uploads, application status tracking, and an admin review queue.
 
+## Live Demo & Admin Credentials
+
+- **Frontend:** https://trizen-assignment.vercel.app/
+- **Backend API Health:** https://trizen-assignment-1.onrender.com/api/health
+- **Admin Email:** `admin@example.com`
+- **Admin Password:** `ChangeMe123!`
+
+> Providers can sign up directly from the `/register` page. Admin accounts cannot be created via public signup and are seeded via `npm run seed:admin --prefix server` (defaults in `.env.example`).
+
 ## Stack
 
 - React 18 and Vite (JavaScript and JSX)
